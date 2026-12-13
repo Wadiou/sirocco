@@ -1,0 +1,33 @@
+{
+  "name": "sirocco",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "up": "docker compose up -d --wait",
+    "down": "docker compose down",
+    "reset": "docker compose down -v",
+    "psql": "docker compose exec postgres psql -U bi bi",
+    "setup": "bun src/steps/1-setup.ts",
+    "backfill": "bun src/steps/2-collect.ts",
+    "sync": "bun src/steps/2-collect.ts",
+    "status": "bun src/steps/3-status.ts",
+    "rebuild": "bun src/steps/rebuild.ts",
+    "dump": "docker compose exec -T postgres pg_dump -U bi -n public bi > dump.sql",
+    "typecheck": "tsc --noEmit --runExternalCode",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "check": "oxfmt --check && oxlint && bun run typecheck"
+  },
+  "dependencies": {
+    "bullmq": "^6.7.14",
+    "dayjs": "^1.11.23",
+    "ioredis": "^6.1.1",
+    "reylo": "^0.11.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.1.1-rc"
+  }
+}

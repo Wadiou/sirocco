@@ -1,0 +1,37 @@
+name: bi-project
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bi
+      POSTGRES_PASSWORD: bi
+      POSTGRES_DB: bi
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U bi -d bi"]
+      interval: 3s
+      retries: 30
+
+  # the job queue (BullMQ)
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # BullMQ must never have its keys evicted
+    command: redis-server --appendonly yes --maxmemory-policy noeviction
+    ports:
+      - "127.0.0.1:6381:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 30
+
+volumes:
+  pgdata:
+  redisdata:
