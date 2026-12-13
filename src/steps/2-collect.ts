@@ -9,15 +9,15 @@
  * @example
  * bun run backfill -- --wilaya 19 --from 2025-01-01 --to 2025-01-31
  * // 2 jobs to do, 2025-01-01 to 2025-01-31
- * // 1/2 weather Sétif 2025-01-01
- * // 2/2 air Sétif 2025-01-01
+ * // ██████████░░░░░░░░░░ 50%  1/2 · weather Sétif 2025-01-01 · 2 calls this hour
  */
 import { parseArgs } from "node:util";
 import { Worker } from "bullmq";
 import { datasets, type Dataset } from "../lib/datasets";
 import { now } from "../lib/date";
 import { db } from "../lib/db";
-import { DailyLimit, TooMany } from "../lib/limiter";
+import { DailyLimit, TooMany, used } from "../lib/limiter";
+import { progressLine, statusLine } from "../lib/progress";
 import { connection, queue, QUEUE, type CollectJob } from "../lib/queue";
 import { runJob } from "../lib/run-job";
 
@@ -72,6 +72,10 @@ console.log(`${jobs.length} jobs to do, ${from_date} to ${to_date}`);
 
 // 3. work until the queue is empty
 let done = 0;
+let failed = 0;
+let current = ""; // the job being fetched
+let waitUntil = now(); // in the past: not waiting
+const status = statusLine();
 let dailyLimit = false;
 
 /**
@@ -91,13 +95,14 @@ async function pause(ms: number) {
 const worker = new Worker<CollectJob>(
   QUEUE,
   async (job) => {
+    const { dataset, name, start } = job.data;
+    current = `${dataset} ${name} ${start}`;
     try {
       await runJob(job.data);
-      const { dataset, name, start } = job.data;
-      console.log(`${++done}/${jobs.length} ${dataset} ${name} ${start}`);
+      done++;
     } catch (err) {
       if (err instanceof TooMany) {
-        console.log(err.message);
+        waitUntil = now().add(err.waitMs, "millisecond");
         throw await pause(err.waitMs);
       }
       if (err instanceof DailyLimit) {
@@ -110,17 +115,32 @@ const worker = new Worker<CollectJob>(
   { connection, limiter: { max: 10, duration: 1000 } },
 );
 
-worker.on("error", (err) => console.error(err.message));
+worker.on("error", (err) => status.print(err.message));
 worker.on("failed", (job, err) => {
-  if (!job?.finishedOn) return console.log(`retrying: ${err.message}`);
-  console.error(`failed: ${job.data.dataset} ${job.data.name} ${job.data.start}: ${err.message}`);
+  if (!job?.finishedOn) return status.print(`retrying: ${err.message}`);
+  failed++;
+  status.print(`failed: ${job.data.dataset} ${job.data.name} ${job.data.start}: ${err.message}`);
 });
+
+async function draw() {
+  const wait = waitUntil.diff(now(), "second");
+  const notes = [
+    current,
+    `${Math.round((await used(3600)).total)} calls this hour`,
+    failed > 0 ? `${failed} failed` : "",
+    wait > 0 ? `limit reached, waiting ${wait}s` : "",
+  ];
+  status.draw(progressLine(done + failed, jobs.length, notes));
+}
 
 while (!dailyLimit) {
   const counts = await queue.getJobCounts("waiting", "active", "delayed", "prioritized");
   if (Object.values(counts).every((n) => n === 0)) break;
+  await draw();
   await Bun.sleep(500);
 }
+await draw();
+status.end();
 if (dailyLimit) console.log("Daily limit reached. Run the same command tomorrow, it resumes here.");
 
 await worker.close();
