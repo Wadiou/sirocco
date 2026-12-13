@@ -1,0 +1,32 @@
+{
+  "slice_name": "Temperature by month and hour of day",
+  "viz_type": "heatmap_v2",
+  "uuid": "faef15e2-c6d5-5219-b86d-105d68bfdd7c",
+  "dataset_uuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+  "version": "1.0.0",
+  "params": {
+    "viz_type": "heatmap_v2",
+    "adhoc_filters": [],
+    "color_scheme": "supersetColors",
+    "x_axis": "month",
+    "groupby": "hour",
+    "metric": {
+      "expressionType": "SQL",
+      "sqlExpression": "ROUND(AVG(temperature_c), 1)",
+      "label": "Average °C",
+      "hasCustomLabel": true,
+      "optionName": "metric_Average_°C"
+    },
+    "row_limit": 1000,
+    "normalize_across": "heatmap",
+    "sort_x_axis": "alpha_asc",
+    "sort_y_axis": "alpha_desc",
+    "linear_color_scheme": "blue_white_yellow",
+    "xscale_interval": 1,
+    "yscale_interval": 2,
+    "left_margin": "auto",
+    "bottom_margin": "auto",
+    "show_legend": true,
+    "legend_type": "continuous"
+  }
+}

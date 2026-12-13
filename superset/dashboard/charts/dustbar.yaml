@@ -1,0 +1,29 @@
+{
+  "slice_name": "Average dust by wilaya",
+  "viz_type": "echarts_timeseries_bar",
+  "uuid": "59d73bc3-8c23-5c4a-b7ad-3353670cd45d",
+  "dataset_uuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+  "version": "1.0.0",
+  "params": {
+    "viz_type": "echarts_timeseries_bar",
+    "adhoc_filters": [],
+    "color_scheme": "supersetColors",
+    "x_axis": "wilaya",
+    "metrics": [
+      {
+        "expressionType": "SQL",
+        "sqlExpression": "ROUND(AVG(dust_ugm3), 1)",
+        "label": "Average dust µg/m³",
+        "hasCustomLabel": true,
+        "optionName": "metric_Average_dust_µg/m³"
+      }
+    ],
+    "groupby": [],
+    "orientation": "horizontal",
+    "row_limit": 100,
+    "x_axis_sort": "Average dust µg/m³",
+    "x_axis_sort_asc": true,
+    "show_legend": false,
+    "show_value": false
+  }
+}

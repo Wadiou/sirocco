@@ -13,6 +13,7 @@
     "status": "bun src/steps/3-status.ts",
     "etl": "bun src/steps/4-etl.ts",
     "rebuild": "bun src/steps/rebuild.ts",
+    "dashboard": "docker compose up -d --build --wait superset && docker compose exec -T superset /app/import-dashboard.sh",
     "dump": "docker compose exec -T postgres pg_dump -U bi -n public bi > dump.sql",
     "typecheck": "tsc --noEmit --runExternalCode",
     "lint": "oxlint",

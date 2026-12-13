@@ -1,0 +1,219 @@
+{
+  "table_name": "hourly_view",
+  "schema": "warehouse",
+  "main_dttm_col": "full_date",
+  "uuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+  "database_uuid": "8a6d5150-fc7e-5954-bbcf-1c5326ae7f03",
+  "version": "1.0.0",
+  "metrics": [
+    {
+      "metric_name": "count",
+      "expression": "COUNT(*)"
+    }
+  ],
+  "columns": [
+    {
+      "column_name": "full_date",
+      "type": "DATE",
+      "is_dttm": true,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "year",
+      "type": "INTEGER",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "month",
+      "type": "INTEGER",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "hour",
+      "type": "INTEGER",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "is_dusty",
+      "type": "INTEGER",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "is_hot",
+      "type": "INTEGER",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "is_rainy",
+      "type": "INTEGER",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "month_name",
+      "type": "VARCHAR",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "season",
+      "type": "VARCHAR",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "day_period",
+      "type": "VARCHAR",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "wilaya",
+      "type": "VARCHAR",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "climate_zone",
+      "type": "VARCHAR",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "population_band",
+      "type": "VARCHAR",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "weather",
+      "type": "VARCHAR",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "weather_detail",
+      "type": "VARCHAR",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "is_weekend",
+      "type": "BOOLEAN",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "latitude",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "longitude",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "temperature_c",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "humidity_pct",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "precipitation_mm",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "wind_speed_kmh",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "solar_radiation_wm2",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "dust_ugm3",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "pm10_ugm3",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "pm2_5_ugm3",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "ozone_ugm3",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "no2_ugm3",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    },
+    {
+      "column_name": "uv_index",
+      "type": "NUMERIC",
+      "is_dttm": false,
+      "groupby": true,
+      "filterable": true
+    }
+  ]
+}

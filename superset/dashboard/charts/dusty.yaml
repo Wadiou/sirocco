@@ -1,0 +1,21 @@
+{
+  "slice_name": "Dusty hours (dust ≥ 100 µg/m³)",
+  "viz_type": "big_number_total",
+  "uuid": "9f28b408-cb2c-5d9d-b4eb-f7597fb688f0",
+  "dataset_uuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+  "version": "1.0.0",
+  "params": {
+    "viz_type": "big_number_total",
+    "adhoc_filters": [],
+    "color_scheme": "supersetColors",
+    "metric": {
+      "expressionType": "SQL",
+      "sqlExpression": "SUM(is_dusty)",
+      "label": "Dusty hours",
+      "hasCustomLabel": true,
+      "optionName": "metric_Dusty_hours"
+    },
+    "subheader": "wilaya-hours",
+    "y_axis_format": ",d"
+  }
+}

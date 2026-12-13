@@ -1,0 +1,31 @@
+{
+  "slice_name": "Monthly temperature by climate zone",
+  "viz_type": "echarts_timeseries_line",
+  "uuid": "f9258623-e00a-5d1f-b3cf-ad3bb9be34bb",
+  "dataset_uuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+  "version": "1.0.0",
+  "params": {
+    "viz_type": "echarts_timeseries_line",
+    "adhoc_filters": [],
+    "color_scheme": "supersetColors",
+    "x_axis": "full_date",
+    "time_grain_sqla": "P1M",
+    "metrics": [
+      {
+        "expressionType": "SQL",
+        "sqlExpression": "ROUND(AVG(temperature_c), 1)",
+        "label": "Average °C",
+        "hasCustomLabel": true,
+        "optionName": "metric_Average_°C"
+      }
+    ],
+    "groupby": [
+      "climate_zone"
+    ],
+    "row_limit": 10000,
+    "show_legend": true,
+    "y_axis_title": "°C",
+    "y_axis_title_margin": 30,
+    "truncateYAxis": false
+  }
+}

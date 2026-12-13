@@ -1,0 +1,53 @@
+{
+  "slice_name": "Where the dust is (position = longitude, latitude)",
+  "viz_type": "bubble_v2",
+  "uuid": "69cc51e0-9293-50e8-bdd0-b7a886e4a42b",
+  "dataset_uuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+  "version": "1.0.0",
+  "params": {
+    "viz_type": "bubble_v2",
+    "adhoc_filters": [],
+    "color_scheme": "supersetColors",
+    "entity": "wilaya",
+    "series": "climate_zone",
+    "x": {
+      "expressionType": "SQL",
+      "sqlExpression": "AVG(longitude)",
+      "label": "Longitude",
+      "hasCustomLabel": true,
+      "optionName": "metric_Longitude"
+    },
+    "y": {
+      "expressionType": "SQL",
+      "sqlExpression": "AVG(latitude)",
+      "label": "Latitude",
+      "hasCustomLabel": true,
+      "optionName": "metric_Latitude"
+    },
+    "size": {
+      "expressionType": "SQL",
+      "sqlExpression": "ROUND(AVG(dust_ugm3), 1)",
+      "label": "Average dust µg/m³",
+      "hasCustomLabel": true,
+      "optionName": "metric_Average_dust_µg/m³"
+    },
+    "max_bubble_size": "25",
+    "row_limit": 100,
+    "truncateXAxis": true,
+    "xAxisBounds": [
+      -9,
+      10
+    ],
+    "truncateYAxis": true,
+    "y_axis_bounds": [
+      19,
+      38
+    ],
+    "show_legend": true,
+    "x_axis_title": "Longitude",
+    "x_axis_title_margin": 30,
+    "y_axis_title": "Latitude",
+    "y_axis_title_margin": 30,
+    "y_axis_title_position": "Left"
+  }
+}

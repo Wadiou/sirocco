@@ -1,0 +1,25 @@
+{
+  "slice_name": "Hours by kind of weather",
+  "viz_type": "pie",
+  "uuid": "647f2c57-e3ea-561f-8746-dde5a799bfd4",
+  "dataset_uuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+  "version": "1.0.0",
+  "params": {
+    "viz_type": "pie",
+    "adhoc_filters": [],
+    "color_scheme": "supersetColors",
+    "groupby": [
+      "weather"
+    ],
+    "metric": "count",
+    "donut": true,
+    "show_labels": true,
+    "labels_outside": false,
+    "label_line": false,
+    "label_type": "key_percent",
+    "show_legend": true,
+    "legendOrientation": "top",
+    "row_limit": 100,
+    "sort_by_metric": true
+  }
+}

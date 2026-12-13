@@ -1,1 +1,1 @@
-{ "ignorePatterns": ["bun.lock"] }
+{ "ignorePatterns": ["bun.lock", "superset/dashboard/**"] }

@@ -1,0 +1,58 @@
+{
+  "slice_name": "Climate summary by wilaya",
+  "viz_type": "table",
+  "uuid": "b305c95a-ffb3-5a8a-97bc-c1f1ad0c859d",
+  "dataset_uuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+  "version": "1.0.0",
+  "params": {
+    "viz_type": "table",
+    "adhoc_filters": [],
+    "color_scheme": "supersetColors",
+    "query_mode": "aggregate",
+    "groupby": [
+      "wilaya",
+      "climate_zone"
+    ],
+    "row_limit": 100,
+    "order_desc": true,
+    "metrics": [
+      {
+        "expressionType": "SQL",
+        "sqlExpression": "ROUND(AVG(temperature_c), 1)",
+        "label": "Average °C",
+        "hasCustomLabel": true,
+        "optionName": "metric_Average_°C"
+      },
+      {
+        "expressionType": "SQL",
+        "sqlExpression": "MAX(temperature_c)",
+        "label": "Hottest °C",
+        "hasCustomLabel": true,
+        "optionName": "metric_Hottest_°C"
+      },
+      {
+        "expressionType": "SQL",
+        "sqlExpression": "SUM(precipitation_mm)",
+        "label": "Rain mm",
+        "hasCustomLabel": true,
+        "optionName": "metric_Rain_mm"
+      },
+      {
+        "expressionType": "SQL",
+        "sqlExpression": "ROUND(AVG(wind_speed_kmh), 1)",
+        "label": "Average wind km/h",
+        "hasCustomLabel": true,
+        "optionName": "metric_Average_wind_km/h"
+      },
+      {
+        "expressionType": "SQL",
+        "sqlExpression": "ROUND(AVG(dust_ugm3), 1)",
+        "label": "Average dust µg/m³",
+        "hasCustomLabel": true,
+        "optionName": "metric_Average_dust_µg/m³"
+      }
+    ],
+    "show_cell_bars": true,
+    "include_search": true
+  }
+}

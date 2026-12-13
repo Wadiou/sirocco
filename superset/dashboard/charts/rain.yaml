@@ -1,0 +1,27 @@
+{
+  "slice_name": "Rainfall by climate zone and wilaya",
+  "viz_type": "treemap_v2",
+  "uuid": "23c2400a-18f8-53b6-9227-3db033f3718d",
+  "dataset_uuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+  "version": "1.0.0",
+  "params": {
+    "viz_type": "treemap_v2",
+    "adhoc_filters": [],
+    "color_scheme": "supersetColors",
+    "groupby": [
+      "climate_zone",
+      "wilaya"
+    ],
+    "metric": {
+      "expressionType": "SQL",
+      "sqlExpression": "SUM(precipitation_mm)",
+      "label": "Rain mm",
+      "hasCustomLabel": true,
+      "optionName": "metric_Rain_mm"
+    },
+    "row_limit": 200,
+    "show_labels": true,
+    "label_type": "key_value",
+    "number_format": ",.0f"
+  }
+}

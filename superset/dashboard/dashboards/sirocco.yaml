@@ -1,0 +1,323 @@
+{
+  "dashboard_title": "Sirocco: weather and dust in Algeria",
+  "slug": "sirocco",
+  "uuid": "f8732bd1-2a86-5349-bc12-f5e84053e102",
+  "published": true,
+  "position": {
+    "DASHBOARD_VERSION_KEY": "v2",
+    "ROOT_ID": {
+      "type": "ROOT",
+      "id": "ROOT_ID",
+      "children": [
+        "GRID_ID"
+      ]
+    },
+    "GRID_ID": {
+      "type": "GRID",
+      "id": "GRID_ID",
+      "children": [
+        "ROW-1",
+        "ROW-3",
+        "ROW-5",
+        "ROW-7"
+      ],
+      "parents": [
+        "ROOT_ID"
+      ]
+    },
+    "HEADER_ID": {
+      "type": "HEADER",
+      "id": "HEADER_ID",
+      "meta": {
+        "text": "Sirocco: weather and dust in Algeria"
+      }
+    },
+    "ROW-1": {
+      "type": "ROW",
+      "id": "ROW-1",
+      "children": [
+        "CHART-dusty",
+        "CHART-temperature"
+      ],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID"
+      ],
+      "meta": {
+        "background": "BACKGROUND_TRANSPARENT"
+      }
+    },
+    "CHART-dusty": {
+      "type": "CHART",
+      "id": "CHART-dusty",
+      "children": [],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID",
+        "ROW-1"
+      ],
+      "meta": {
+        "uuid": "9f28b408-cb2c-5d9d-b4eb-f7597fb688f0",
+        "chartId": 1,
+        "width": 3,
+        "height": 50,
+        "sliceName": "Dusty hours (dust ≥ 100 µg/m³)"
+      }
+    },
+    "CHART-temperature": {
+      "type": "CHART",
+      "id": "CHART-temperature",
+      "children": [],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID",
+        "ROW-1"
+      ],
+      "meta": {
+        "uuid": "f9258623-e00a-5d1f-b3cf-ad3bb9be34bb",
+        "chartId": 2,
+        "width": 9,
+        "height": 50,
+        "sliceName": "Monthly temperature by climate zone"
+      }
+    },
+    "ROW-3": {
+      "type": "ROW",
+      "id": "ROW-3",
+      "children": [
+        "CHART-heatmap",
+        "CHART-weather"
+      ],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID"
+      ],
+      "meta": {
+        "background": "BACKGROUND_TRANSPARENT"
+      }
+    },
+    "CHART-heatmap": {
+      "type": "CHART",
+      "id": "CHART-heatmap",
+      "children": [],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID",
+        "ROW-3"
+      ],
+      "meta": {
+        "uuid": "faef15e2-c6d5-5219-b86d-105d68bfdd7c",
+        "chartId": 3,
+        "width": 7,
+        "height": 70,
+        "sliceName": "Temperature by month and hour of day"
+      }
+    },
+    "CHART-weather": {
+      "type": "CHART",
+      "id": "CHART-weather",
+      "children": [],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID",
+        "ROW-3"
+      ],
+      "meta": {
+        "uuid": "647f2c57-e3ea-561f-8746-dde5a799bfd4",
+        "chartId": 4,
+        "width": 5,
+        "height": 70,
+        "sliceName": "Hours by kind of weather"
+      }
+    },
+    "ROW-5": {
+      "type": "ROW",
+      "id": "ROW-5",
+      "children": [
+        "CHART-map",
+        "CHART-dustbar"
+      ],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID"
+      ],
+      "meta": {
+        "background": "BACKGROUND_TRANSPARENT"
+      }
+    },
+    "CHART-map": {
+      "type": "CHART",
+      "id": "CHART-map",
+      "children": [],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID",
+        "ROW-5"
+      ],
+      "meta": {
+        "uuid": "69cc51e0-9293-50e8-bdd0-b7a886e4a42b",
+        "chartId": 5,
+        "width": 6,
+        "height": 85,
+        "sliceName": "Where the dust is (position = longitude, latitude)"
+      }
+    },
+    "CHART-dustbar": {
+      "type": "CHART",
+      "id": "CHART-dustbar",
+      "children": [],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID",
+        "ROW-5"
+      ],
+      "meta": {
+        "uuid": "59d73bc3-8c23-5c4a-b7ad-3353670cd45d",
+        "chartId": 6,
+        "width": 6,
+        "height": 85,
+        "sliceName": "Average dust by wilaya"
+      }
+    },
+    "ROW-7": {
+      "type": "ROW",
+      "id": "ROW-7",
+      "children": [
+        "CHART-rain",
+        "CHART-summary"
+      ],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID"
+      ],
+      "meta": {
+        "background": "BACKGROUND_TRANSPARENT"
+      }
+    },
+    "CHART-rain": {
+      "type": "CHART",
+      "id": "CHART-rain",
+      "children": [],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID",
+        "ROW-7"
+      ],
+      "meta": {
+        "uuid": "23c2400a-18f8-53b6-9227-3db033f3718d",
+        "chartId": 7,
+        "width": 6,
+        "height": 75,
+        "sliceName": "Rainfall by climate zone and wilaya"
+      }
+    },
+    "CHART-summary": {
+      "type": "CHART",
+      "id": "CHART-summary",
+      "children": [],
+      "parents": [
+        "ROOT_ID",
+        "GRID_ID",
+        "ROW-7"
+      ],
+      "meta": {
+        "uuid": "b305c95a-ffb3-5a8a-97bc-c1f1ad0c859d",
+        "chartId": 8,
+        "width": 6,
+        "height": 75,
+        "sliceName": "Climate summary by wilaya"
+      }
+    }
+  },
+  "version": "1.0.0",
+  "metadata": {
+    "native_filter_configuration": [
+      {
+        "id": "NATIVE_FILTER-year",
+        "name": "Year",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetUuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+            "column": {
+              "name": "year"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "filterState": {}
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": []
+        },
+        "controlValues": {
+          "multiSelect": true,
+          "enableEmptyFilter": false
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-climate_zone",
+        "name": "Climate zone",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetUuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+            "column": {
+              "name": "climate_zone"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "filterState": {}
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": []
+        },
+        "controlValues": {
+          "multiSelect": true,
+          "enableEmptyFilter": false
+        }
+      },
+      {
+        "id": "NATIVE_FILTER-wilaya",
+        "name": "Wilaya",
+        "filterType": "filter_select",
+        "type": "NATIVE_FILTER",
+        "targets": [
+          {
+            "datasetUuid": "885748e4-e122-5eda-831a-f80b61f62e75",
+            "column": {
+              "name": "wilaya"
+            }
+          }
+        ],
+        "defaultDataMask": {
+          "filterState": {}
+        },
+        "cascadeParentIds": [],
+        "scope": {
+          "rootPath": [
+            "ROOT_ID"
+          ],
+          "excluded": []
+        },
+        "controlValues": {
+          "multiSelect": true,
+          "enableEmptyFilter": false
+        }
+      }
+    ],
+    "color_scheme": "supersetColors",
+    "cross_filters_enabled": true
+  }
+}

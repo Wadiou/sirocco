@@ -1,6 +1,6 @@
 # Sirocco
 
-Hourly weather and Saharan dust for Algeria's 58 wilayas, collected from [Open-Meteo](https://open-meteo.com/) into PostgreSQL. The `public` schema is the source database of the BI mini-project; an ETL in SQL moves it through `staging` into a star schema in `warehouse`.
+Hourly weather and Saharan dust for Algeria's 58 wilayas, collected from [Open-Meteo](https://open-meteo.com/) into PostgreSQL. The `public` schema is the source database of the BI mini-project; an ETL in SQL moves it through `staging` into a star schema in `warehouse`, shown on a Superset dashboard.
 
 ## Steps and SQL
 
@@ -35,7 +35,7 @@ Needs Bun, Docker and Node 24 or later (for the type check).
 ```bash
 bun install
 cp .env.example .env
-bun run up          # PostgreSQL on localhost:5433, Redis on localhost:6381
+bun run up          # PostgreSQL 5433, Redis 6381, Superset 8088 (first start takes a minute or two)
 bun run setup       # tables and wilayas
 bun run backfill    # collect; run it again to resume or to fetch new days
 bun run status
@@ -64,6 +64,14 @@ erDiagram
   dim_time ||--o{ fact_hourly : time_key
   dim_weather ||--o{ fact_hourly : weather_key
 ```
+
+## Dashboard
+
+Open http://localhost:8088 and sign in with `SUPERSET_ADMIN_USER` and `SUPERSET_ADMIN_PASSWORD` from `.env`. The dashboard has 8 charts of different types and reads `warehouse` only.
+
+- `superset/dashboard/`: the dashboard as files, imported on the first start
+- `superset/sirocco_dashboard_export.zip`: Superset's own export of it, for the hand-in
+- `bun run dashboard`: import the files again, replacing changes made to these charts in Superset
 
 ## Jobs
 

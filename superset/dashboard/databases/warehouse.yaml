@@ -1,0 +1,11 @@
+{
+  "database_name": "Sirocco warehouse",
+  "sqlalchemy_uri": "postgresql+psycopg2://bi:bi@postgres:5432/bi",
+  "expose_in_sqllab": true,
+  "allow_csv_upload": false,
+  "allow_run_async": false,
+  "cache_timeout": null,
+  "extra": {},
+  "uuid": "8a6d5150-fc7e-5954-bbcf-1c5326ae7f03",
+  "version": "1.0.0"
+}
