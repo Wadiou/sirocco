@@ -11,6 +11,7 @@
     "backfill": "bun src/steps/2-collect.ts",
     "sync": "bun src/steps/2-collect.ts",
     "status": "bun src/steps/3-status.ts",
+    "etl": "bun src/steps/4-etl.ts",
     "rebuild": "bun src/steps/rebuild.ts",
     "dump": "docker compose exec -T postgres pg_dump -U bi -n public bi > dump.sql",
     "typecheck": "tsc --noEmit --runExternalCode",

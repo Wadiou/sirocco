@@ -27,4 +27,5 @@ ON CONFLICT (wilaya_code, observed_at) DO UPDATE SET
     wind_speed_kmh      = EXCLUDED.wind_speed_kmh,
     wind_direction_deg  = EXCLUDED.wind_direction_deg,
     solar_radiation_wm2 = EXCLUDED.solar_radiation_wm2,
-    weather_code        = EXCLUDED.weather_code
+    weather_code        = EXCLUDED.weather_code,
+    loaded_at           = now()

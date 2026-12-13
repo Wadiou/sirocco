@@ -53,6 +53,9 @@ for (const dataset of Object.keys(datasets) as Dataset[]) {
 jobs.sort((a, b) => a.start.localeCompare(b.start));
 
 // 2. queue: one job per dataset, wilaya and quarter
+// The queue only ever holds this run's plan: jobs left by an earlier run are dropped.
+// Nothing is lost, the plan above comes from what PostgreSQL is still missing.
+await queue.obliterate({ force: true });
 await queue.setGlobalConcurrency(1); // one request at a time, so the budget stays exact
 /**
  * Redis id of a job: the same request cannot be queued twice.
@@ -64,7 +67,6 @@ await queue.setGlobalConcurrency(1); // one request at a time, so the budget sta
  * id({ dataset: "air", wilayaCode: 19, start: "2025-03-30", ... }); // "air-19-2025-03"
  */
 const id = (job: CollectJob) => `${job.dataset}-${job.wilayaCode}-${job.start.slice(0, 7)}`;
-for (const job of jobs) await queue.remove(id(job)); // drop an older failed or waiting copy
 await queue.addBulk(
   jobs.map((job) => ({ name: job.dataset, data: job, opts: { jobId: id(job) } })),
 );

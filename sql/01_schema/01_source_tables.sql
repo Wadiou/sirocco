@@ -39,3 +39,7 @@ CREATE TABLE IF NOT EXISTS public.air_quality_hourly (
   uv_index         real,
   PRIMARY KEY (wilaya_code, observed_at)
 );
+
+-- when the row was last written: the ETL extracts only what changed since its last run
+ALTER TABLE public.weather_hourly     ADD COLUMN IF NOT EXISTS loaded_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE public.air_quality_hourly ADD COLUMN IF NOT EXISTS loaded_at timestamptz NOT NULL DEFAULT now();

@@ -20,4 +20,5 @@ ON CONFLICT (wilaya_code, observed_at) DO UPDATE SET
     pm2_5_ugm3 = EXCLUDED.pm2_5_ugm3,
     ozone_ugm3 = EXCLUDED.ozone_ugm3,
     no2_ugm3   = EXCLUDED.no2_ugm3,
-    uv_index   = EXCLUDED.uv_index
+    uv_index   = EXCLUDED.uv_index,
+    loaded_at  = now()
